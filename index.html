@@ -792,7 +792,7 @@ html[data-theme] .rd-reveal.rd-in{opacity:1;transform:none}
   html[data-theme] .fullwidth-card,html[data-theme] .nbu-card,html[data-theme] .pb-card,html[data-theme] .apostille-col{padding:20px 18px}
   html[data-theme] .fullwidth-card .sub,html[data-theme] .pct-pdf-grid .sub,html[data-theme] .section-head p{margin-left:0}
   html[data-theme] .calc-card,html[data-theme] .pdf-card{padding:20px 18px}
-  html[data-theme] .section-head{margin-top:48px}
+  html[data-theme] .section-head{margin-top:48px;flex-wrap:wrap;row-gap:12px}
   html[data-theme] .section-head h2{font-size:21px}
   .rd-ic{width:36px;height:36px;flex-basis:36px}
   .rd-top{right:14px;bottom:14px}
@@ -812,6 +812,32 @@ html[data-theme] .pct-val:hover{background:var(--rd-accent-soft)}
 html[data-theme] .os-topic.open{box-shadow:0 0 0 3px var(--rd-ring),var(--rd-sh-md);border-color:color-mix(in srgb,var(--rd-accent) 35%,transparent)}
 html[data-theme] .calc-card h4 .badge,html[data-theme] .pdf-card h4 .badge,html[data-theme] .qrpay-subcard h3 .badge{background:var(--rd-accent-soft);color:var(--rd-accent);border:1px solid color-mix(in srgb,var(--rd-accent) 18%,transparent);padding:4px 10px}
 
+</style>
+<style id="guide-modal-css">
+.guide-open{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;margin-left:auto;border-radius:12px;border:1px solid var(--rd-line-2,#d5dbe3);background:var(--rd-card,#fff);color:var(--rd-ink-2,#334);font:600 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:var(--rd-sh-xs,none);transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
+.guide-open svg{width:17px;height:17px;flex:0 0 17px}
+.guide-open:hover{background:var(--rd-accent-soft,#e8f0f8);color:var(--rd-accent,#1e5b8a);border-color:transparent}
+.guide-open + .theme-toggle{margin-left:0!important}
+.gm{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(8,14,24,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.gm.open{display:flex;animation:gmFade .2s ease}
+.gm-box{width:min(1240px,100%);height:min(92vh,100%);display:flex;flex-direction:column;background:var(--rd-card,#fff);border:1px solid var(--rd-line,#e3e7ee);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);animation:gmUp .25s ease}
+.gm-head{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--rd-line,#e3e7ee)}
+.gm-title{font-weight:800;font-size:15px;color:var(--rd-ink,#111);margin-right:auto;letter-spacing:-.01em}
+.gm-link,.gm-close{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--rd-line-2,#d5dbe3);background:transparent;color:var(--rd-ink-2,#334);font:600 13px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.gm-link:hover{background:var(--rd-accent-soft,#e8f0f8);color:var(--rd-accent,#1e5b8a);border-color:transparent}
+.gm-close{width:36px;padding:0;justify-content:center;font-size:20px}
+.gm-close:hover{background:#fde8e8;color:#c0392b;border-color:transparent}
+.gm-frame{flex:1;width:100%;border:0;background:var(--rd-bg,#f4f6f9)}
+html.gm-lock,html.gm-lock body{overflow:hidden}
+@keyframes gmFade{from{opacity:0}}@keyframes gmUp{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@media (max-width:1240px){.guide-open{width:40px;padding:0;justify-content:center}.guide-open span{display:none}}
+@media (min-width:861px) and (max-width:1100px){html[data-theme] .nav-inner{gap:12px}html[data-theme] .nav-link{padding:8px 9px}}
+@media (max-width:860px){
+  .guide-open{width:38px;height:38px;padding:0;justify-content:center}.guide-open span{display:none}.guide-open svg{width:18px;height:18px}
+  .gm{padding:0}.gm-box{height:100%;border-radius:0;border:0}
+  .gm-head{padding:10px 10px 10px 14px}.gm-link .t{display:none}.gm-link{padding:0 10px}
+}
+@media print{.guide-open,.gm{display:none!important}}
 </style>
 </head>
 <body>
@@ -847,6 +873,10 @@ html[data-theme] .calc-card h4 .badge,html[data-theme] .pdf-card h4 .badge,html[
       <button class="nav-link" data-target="sec-services" type="button">Сервіси</button>
       <button class="nav-link" data-target="sec-npa" type="button">НПА</button>
     </div>
+    <button class="guide-open" id="guideOpen" type="button" aria-label="Інструкція до дашборда" title="Інструкція до дашборда">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Інструкція</span>
+    </button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Перемкнути тему" title="Перемкнути тему">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -2569,6 +2599,34 @@ document.getElementById('npaGrid').innerHTML = npaGroups.map(group =>
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
+</script>
+<div class="gm" id="guideModal" role="dialog" aria-modal="true" aria-label="Інструкція до дашборда">
+  <div class="gm-box">
+    <div class="gm-head">
+      <div class="gm-title">Інструкція до дашборда</div>
+      <a class="gm-link" href="instrukciya.html" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="t">Нова вкладка</span></a>
+      <a class="gm-link" href="instrukciya.pdf" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span class="t">PDF</span></a>
+      <button class="gm-close" id="guideClose" type="button" aria-label="Закрити">&times;</button>
+    </div>
+    <iframe class="gm-frame" id="guideFrame" title="Інструкція до дашборда"></iframe>
+  </div>
+</div>
+<script id="guide-modal-js">
+(function(){
+  var m=document.getElementById('guideModal'),f=document.getElementById('guideFrame'),last='';
+  function open(){
+    var th=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+    if(last!==th){f.src='instrukciya.html?theme='+th;last=th;}
+    m.classList.add('open');document.documentElement.classList.add('gm-lock');
+    setTimeout(function(){try{f.focus()}catch(e){}},50);
+  }
+  function close(){m.classList.remove('open');document.documentElement.classList.remove('gm-lock');}
+  document.getElementById('guideOpen').addEventListener('click',open);
+  document.getElementById('guideClose').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+  window.addEventListener('message',function(e){if(e.data&&e.data.type==='guide-close')close();});
+})();
 </script>
 </body>
 </html>
