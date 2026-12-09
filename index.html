@@ -595,6 +595,224 @@
 
   .instant{opacity:1!important;animation:none!important}
 </style>
+<style id="armn-redesign">
+/* ===== АРМН · новий дизайн (шар поверх існуючих стилів, логіку не змінює) ===== */
+html[data-theme]{
+  --rd-bg:#f3f5f9; --rd-bg-2:#eaeef5; --rd-card:#ffffff; --rd-card-2:#f7f9fc; --rd-input:#f7f9fc;
+  --rd-ink:#0e1b2e; --rd-ink-2:#33425a; --rd-muted:#6a778b;
+  --rd-line:rgba(14,27,46,.08); --rd-line-2:rgba(14,27,46,.14);
+  --rd-accent:#1e5b8a; --rd-accent-2:#2f7cc0; --rd-accent-ink:#ffffff;
+  --rd-accent-soft:#e8f1fa; --rd-accent-soft-2:#d6e7f6; --rd-ring:rgba(47,124,192,.22);
+  --rd-gold:#b8893b; --rd-ok:#13845d; --rd-warn:#c2620f;
+  --rd-sh-xs:0 1px 2px rgba(14,27,46,.06);
+  --rd-sh-sm:0 1px 2px rgba(14,27,46,.04),0 4px 14px -6px rgba(14,27,46,.10);
+  --rd-sh-md:0 1px 2px rgba(14,27,46,.04),0 12px 32px -14px rgba(14,27,46,.18);
+  --rd-sh-lg:0 2px 4px rgba(14,27,46,.04),0 24px 48px -20px rgba(14,27,46,.26);
+  --rd-r:20px; --rd-r-sm:12px;
+  /* перевизначення змінних старого дизайну */
+  --bg-0:var(--rd-bg); --bg-1:var(--rd-card); --surface:var(--rd-card); --surface-2:var(--rd-card);
+  --border:var(--rd-line); --border-strong:var(--rd-line-2);
+  --text:var(--rd-ink); --text-dim:var(--rd-ink-2); --text-muted:var(--rd-muted);
+  --accent:var(--rd-accent-2); --accent-2:var(--rd-accent); --success:var(--rd-ok);
+  --shadow-lg:var(--rd-sh-sm); --shadow-glow:0 0 0 3px var(--rd-ring),var(--rd-sh-md);
+}
+html[data-theme="dark"]{
+  --rd-bg:#0c121b; --rd-bg-2:#0f1722; --rd-card:#131c28; --rd-card-2:#18222f; --rd-input:#0f1722;
+  --rd-ink:#e8eef6; --rd-ink-2:#bac6d6; --rd-muted:#8594a8;
+  --rd-line:rgba(255,255,255,.07); --rd-line-2:rgba(255,255,255,.14);
+  --rd-accent:#5aa4e6; --rd-accent-2:#7ab8ef; --rd-accent-ink:#08111c;
+  --rd-accent-soft:rgba(90,164,230,.12); --rd-accent-soft-2:rgba(90,164,230,.2); --rd-ring:rgba(90,164,230,.3);
+  --rd-gold:#d8ae63; --rd-ok:#3fcf8e; --rd-warn:#f59e4b;
+  --rd-sh-xs:0 1px 2px rgba(0,0,0,.3);
+  --rd-sh-sm:0 1px 2px rgba(0,0,0,.25),0 6px 18px -8px rgba(0,0,0,.5);
+  --rd-sh-md:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+  --rd-sh-lg:0 2px 4px rgba(0,0,0,.3),0 26px 50px -20px rgba(0,0,0,.7);
+}
+
+/* ---------- фон і типографіка ---------- */
+html[data-theme] body{background:var(--rd-bg);color:var(--rd-ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.003em}
+html[data-theme] body::before{background:
+  radial-gradient(1100px 420px at 50% -120px, color-mix(in srgb,var(--rd-accent-2) 14%,transparent), transparent 70%),
+  linear-gradient(180deg,var(--rd-bg) 0%,var(--rd-bg-2) 100%)}
+html[data-theme] body::after{display:none}
+html[data-theme]{scroll-padding-top:116px}
+html[data-theme] ::selection{background:var(--rd-accent-soft-2)}
+html[data-theme] main{max-width:1320px;padding:28px 28px 96px}
+
+/* ---------- верхня панель ---------- */
+html[data-theme] .nav{background:color-mix(in srgb,var(--rd-card) 86%,transparent);border-bottom:1px solid var(--rd-line);box-shadow:none;transition:box-shadow .25s}
+html[data-theme] .nav.rd-scrolled{box-shadow:0 8px 24px -16px rgba(14,27,46,.35)}
+html[data-theme] .nav-inner{max-width:1320px;padding:12px 28px;gap:18px}
+html[data-theme] .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#123b5e,#1e5b8a 55%,#2f7cc0);font-family:'Manrope',sans-serif;font-size:17px;box-shadow:0 6px 16px -6px rgba(30,91,138,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+html[data-theme="dark"] .brand-mark{background:linear-gradient(140deg,#2b6fa8,#5aa4e6);color:#08111c}
+html[data-theme] .brand-title{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--rd-ink)}
+html[data-theme] .brand-sub{font-size:11.5px;color:var(--rd-muted)}
+html[data-theme] .nav-divider{height:28px;background:var(--rd-line)}
+html[data-theme] .nav-clock .time{font-size:19px;color:var(--rd-ink)}
+html[data-theme] .nav-menu{gap:2px}
+html[data-theme] .nav-link{display:inline-flex;align-items:center;gap:7px;color:var(--rd-ink-2);font-size:13px;font-weight:600;padding:8px 11px;border-radius:10px;transition:background .18s,color .18s}
+html[data-theme] .nav-link + .nav-link::before{display:none}
+html[data-theme] .nav-link:hover{background:var(--rd-accent-soft);color:var(--rd-accent)}
+html[data-theme] .nav-link.rd-active{background:var(--rd-accent);color:var(--rd-accent-ink)}
+html[data-theme] .nav-link .rd-ni{width:15px;height:15px;flex:0 0 15px;opacity:.85}
+html[data-theme] .nav-link:first-child{background:var(--rd-accent-soft);color:var(--rd-accent);margin-right:6px}
+html[data-theme] .nav-link:first-child:hover{background:var(--rd-accent);color:var(--rd-accent-ink)}
+html[data-theme] .theme-toggle{width:40px;height:40px;border-radius:12px;background:var(--rd-card);border:1px solid var(--rd-line-2);color:var(--rd-ink-2);box-shadow:var(--rd-sh-xs)}
+html[data-theme] .theme-toggle:hover{background:var(--rd-accent-soft);color:var(--rd-accent);border-color:transparent}
+
+/* ---------- картки ---------- */
+html[data-theme] .glass,html[data-theme] .fullwidth-glass{background:var(--rd-card);border:1px solid var(--rd-line);border-radius:var(--rd-r);box-shadow:var(--rd-sh-sm);backdrop-filter:none;-webkit-backdrop-filter:none;transition:box-shadow .3s,border-color .3s}
+html[data-theme] .glass:hover,html[data-theme] .fullwidth-glass:hover{box-shadow:var(--rd-sh-md)}
+html[data-theme] .glass::before{display:none}
+html[data-theme] .fullwidth-block{margin-top:22px}
+html[data-theme] .fullwidth-card,html[data-theme] .nbu-card,html[data-theme] .pb-card{padding:28px 30px}
+html[data-theme] .apostille-grid,html[data-theme] .pct-pdf-grid{gap:22px;margin-top:22px}
+
+/* заголовки карток з іконкою */
+html[data-theme] .fullwidth-card h4,html[data-theme] .apostille-col h3,html[data-theme] .pct-pdf-grid h4{font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--rd-ink);gap:12px;margin-bottom:4px}
+.rd-ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:inline-grid;place-items:center;background:var(--rd-accent-soft);color:var(--rd-accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rd-accent) 12%,transparent)}
+.rd-ic svg{width:20px;height:20px}
+html[data-theme] .pct-pdf-grid .sub{font-size:13.5px;line-height:1.55;color:var(--rd-muted);margin:2px 0 18px 52px}
+html[data-theme] .calc-card,html[data-theme] .pdf-card{padding:28px 30px}
+html[data-theme] .pdf-btn .rd-mini{width:15px;height:15px;color:var(--rd-accent);flex:0 0 15px}
+html[data-theme] .pdf-buttons{gap:10px}
+html[data-theme] .fullwidth-card .sub{font-size:13.5px;line-height:1.55;color:var(--rd-muted);margin:2px 0 22px 52px;max-width:880px}
+html[data-theme] .fullwidth-card h4 .badge,html[data-theme] .badge{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--rd-accent-soft);color:var(--rd-accent);border:1px solid color-mix(in srgb,var(--rd-accent) 18%,transparent)}
+
+/* логотипи банків */
+html[data-theme] .nbu-logo,html[data-theme] .pb-logo{width:40px;height:40px;border-radius:12px;font-size:11px;font-weight:800;box-shadow:inset 0 0 0 1px rgba(14,27,46,.06)}
+html[data-theme] .nbu-title h3,html[data-theme] .pb-title h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+
+/* ---------- внутрішні блоки ---------- */
+html[data-theme] .dd-block{background:var(--rd-card-2);border:1px solid var(--rd-line);border-radius:16px;padding:20px}
+html[data-theme] .dd-header{font-size:11.5px;font-weight:700;letter-spacing:.07em;color:var(--rd-muted)}
+html[data-theme] .dd-header .rd-mini{width:15px;height:15px;color:var(--rd-accent)}
+html[data-theme] .dd-ymd-group{background:var(--rd-accent-soft);border:1px solid color-mix(in srgb,var(--rd-accent) 12%,transparent);border-radius:14px;padding:10px 12px}
+html[data-theme] .milestone-field,html[data-theme] .pb-rate,html[data-theme] .pct-item,html[data-theme] .nbu-day,html[data-theme] .country-link,html[data-theme] .npa-group{background:var(--rd-card);border:1px solid var(--rd-line);box-shadow:var(--rd-sh-xs)}
+html[data-theme] .milestone-field{border-radius:14px;padding:14px 16px}
+html[data-theme] .milestone-field:hover{border-color:color-mix(in srgb,var(--rd-accent) 35%,transparent);box-shadow:var(--rd-sh-sm)}
+html[data-theme] .milestone-field.is-future .m-value{color:var(--rd-accent)}
+html[data-theme] .pct-item{border-radius:16px}
+html[data-theme] .pct-item:hover{background:var(--rd-card);border-color:color-mix(in srgb,var(--rd-accent) 30%,transparent);box-shadow:var(--rd-sh-sm)}
+
+/* ---------- поля вводу ---------- */
+html[data-theme] .field label{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--rd-muted)}
+html[data-theme] .field input,html[data-theme] .field select,html[data-theme] .field textarea,html[data-theme] .g-search-form input,html[data-theme] .search-apostille,html[data-theme] main input[type="text"],html[data-theme] main input[type="number"],html[data-theme] main textarea{background:var(--rd-input);border:1px solid var(--rd-line-2);border-radius:12px;color:var(--rd-ink);transition:border-color .18s,box-shadow .18s,background .18s}
+html[data-theme] .field input:hover,html[data-theme] .g-search-form input:hover,html[data-theme] main input[type="text"]:hover{border-color:color-mix(in srgb,var(--rd-accent) 35%,var(--rd-line-2))}
+html[data-theme] .field input:focus,html[data-theme] .g-search-form input:focus,html[data-theme] main input:focus,html[data-theme] main textarea:focus{background:var(--rd-card);border-color:var(--rd-accent-2);box-shadow:0 0 0 4px var(--rd-ring);outline:none}
+html[data-theme] .field input[readonly]{background:var(--rd-card);font-weight:700;color:var(--rd-ink)}
+html[data-theme] input::placeholder,html[data-theme] textarea::placeholder{color:color-mix(in srgb,var(--rd-muted) 75%,transparent)}
+
+/* ---------- кнопки ---------- */
+html[data-theme] .btn,html[data-theme] .pdf-btn,html[data-theme] .g-quick-btn,html[data-theme] .os-sub-btn,html[data-theme] .pct-copy-btn{background:var(--rd-card);border:1px solid var(--rd-line-2);color:var(--rd-ink);box-shadow:var(--rd-sh-xs);border-radius:12px;font-weight:600;transition:background .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s}
+html[data-theme] .btn:hover,html[data-theme] .pdf-btn:hover,html[data-theme] .g-quick-btn:hover,html[data-theme] .os-sub-btn:hover,html[data-theme] .pct-copy-btn:hover{background:var(--rd-accent-soft);border-color:color-mix(in srgb,var(--rd-accent) 35%,transparent);color:var(--rd-accent);box-shadow:var(--rd-sh-sm);transform:translateY(-1px)}
+html[data-theme] .btn:active,html[data-theme] .pdf-btn:active,html[data-theme] .g-quick-btn:active{transform:translateY(0) scale(.98)}
+html[data-theme] .btn-primary,html[data-theme] .g-search-btn{background:linear-gradient(180deg,var(--rd-accent-2),var(--rd-accent));border:1px solid var(--rd-accent);color:var(--rd-accent-ink);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 16px -8px color-mix(in srgb,var(--rd-accent) 80%,transparent)}
+html[data-theme] .btn-primary:hover,html[data-theme] .g-search-btn:hover{filter:brightness(1.07);color:var(--rd-accent-ink);background:linear-gradient(180deg,var(--rd-accent-2),var(--rd-accent))}
+html[data-theme] .g-search-btn{height:52px;padding:0 26px;border-radius:14px;font-size:14.5px}
+html[data-theme] .g-search-form{gap:14px}
+html[data-theme] .g-search-form input{height:52px;font-size:16px;border-radius:14px;padding:0 18px}
+html[data-theme] .g-search-icon{color:var(--rd-accent)}
+html[data-theme] .g-quick-links{gap:12px;margin-top:16px}
+html[data-theme] .g-quick-btn{padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+html[data-theme] .g-quick-btn .rd-mini{width:16px;height:16px;color:var(--rd-accent)}
+
+/* вкладки та перемикачі */
+html[data-theme] .tab{background:var(--rd-card-2);border:1px solid var(--rd-line);color:var(--rd-ink-2);font-weight:600;border-radius:11px;transition:all .18s}
+html[data-theme] .tab:hover{border-color:var(--rd-line-2);color:var(--rd-ink)}
+html[data-theme] .tab.active{background:var(--rd-accent);border-color:var(--rd-accent);color:var(--rd-accent-ink);box-shadow:0 6px 14px -8px color-mix(in srgb,var(--rd-accent) 90%,transparent)}
+html[data-theme] .view-switch{background:var(--rd-card-2);border:1px solid var(--rd-line);border-radius:12px}
+html[data-theme] .view-switch button.active{background:var(--rd-card);color:var(--rd-accent);box-shadow:var(--rd-sh-sm)}
+
+/* ---------- заголовки розділів ---------- */
+html[data-theme] .section-head{margin:72px 0 22px;padding-bottom:16px;border-bottom:1px solid var(--rd-line);align-items:center}
+html[data-theme] .section-head h2{font-size:26px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:14px;color:var(--rd-ink)}
+html[data-theme] .section-head h2 .rd-ic{width:44px;height:44px;flex-basis:44px;border-radius:13px;background:linear-gradient(140deg,var(--rd-accent),var(--rd-accent-2));color:var(--rd-accent-ink);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--rd-accent) 80%,transparent)}
+html[data-theme] .section-head p{margin:4px 0 0 58px;font-size:13.5px;color:var(--rd-muted)}
+
+/* ---------- картки сервісів ---------- */
+html[data-theme] .card{background:var(--rd-card);border:1px solid var(--rd-line);border-radius:16px;box-shadow:var(--rd-sh-xs);transition:transform .22s,box-shadow .22s,border-color .22s}
+html[data-theme] .card::before{display:none}
+html[data-theme] .card::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--rd-accent-2) 12%,transparent),transparent 45%)}
+html[data-theme] .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--rd-accent) 30%,transparent);box-shadow:var(--rd-sh-md)}
+html[data-theme] .card h3{font-weight:700;color:var(--rd-ink)}
+html[data-theme] .card-arrow{background:var(--rd-card-2);border:1px solid var(--rd-line);color:var(--rd-muted)}
+html[data-theme] .card:hover .card-arrow{background:var(--rd-accent);border-color:var(--rd-accent);color:var(--rd-accent-ink)}
+html[data-theme] .card-tag{background:var(--rd-card-2);border-color:var(--rd-line)}
+
+/* ---------- апостиль, НПА, інші сервіси ---------- */
+html[data-theme] .apostille-col{padding:28px 30px}
+html[data-theme] .country-link{border-radius:12px;padding:11px 14px;font-weight:500}
+html[data-theme] .country-link:hover{background:var(--rd-accent-soft);border-color:color-mix(in srgb,var(--rd-accent) 35%,transparent);transform:translateX(3px)}
+html[data-theme] .country-list{gap:8px}
+html[data-theme] .country-list::-webkit-scrollbar,html[data-theme] body::-webkit-scrollbar{width:10px}
+html[data-theme] .country-list::-webkit-scrollbar-thumb,html[data-theme] body::-webkit-scrollbar-thumb{background:var(--rd-line-2);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+html[data-theme] .npa-grid{gap:18px}
+html[data-theme] .npa-group{border-radius:16px;padding:20px 22px}
+html[data-theme] .npa-group h4{color:var(--rd-accent);font-size:14px;font-weight:800;padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid var(--rd-accent-soft-2)}
+html[data-theme] .npa-link{padding:10px 0;font-size:13.5px;border-bottom:1px dashed var(--rd-line-2)}
+html[data-theme] .npa-link:last-child{border-bottom:0}
+html[data-theme] .npa-link:hover{color:var(--rd-accent)}
+html[data-theme] .os-topic-btn{background:var(--rd-card);border:1px solid var(--rd-line);border-radius:14px;box-shadow:var(--rd-sh-xs);transition:all .2s}
+html[data-theme] .os-topic-btn:hover{border-color:color-mix(in srgb,var(--rd-accent) 30%,transparent);box-shadow:var(--rd-sh-sm);background:var(--rd-card)}
+html[data-theme] .os-topic-icon{background:var(--rd-accent-soft);border:0;border-radius:11px}
+html[data-theme] .os-topic-title{letter-spacing:.04em}
+
+/* ---------- кольори значень ---------- */
+html[data-theme] .pb-rate .buy .v{color:var(--rd-ok)}
+html[data-theme] .pb-rate .sell .v{color:var(--rd-warn)}
+html[data-theme] .rate-date .pulse{background:var(--rd-ok)}
+html[data-theme] .toast{background:var(--rd-ink);color:var(--rd-card);border-radius:12px;box-shadow:var(--rd-sh-lg)}
+
+/* ---------- кнопка «вгору» ---------- */
+.rd-top{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:14px;border:1px solid var(--rd-line-2);background:var(--rd-card);color:var(--rd-accent);box-shadow:var(--rd-sh-md);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,background .2s;z-index:900}
+.rd-top.show{opacity:1;transform:none;pointer-events:auto}
+.rd-top:hover{background:var(--rd-accent);color:var(--rd-accent-ink)}
+.rd-top svg{width:20px;height:20px}
+
+/* ---------- плавна поява ---------- */
+html[data-theme] .rd-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+html[data-theme] .rd-reveal.rd-in{opacity:1;transform:none}
+
+/* ---------- адаптив ---------- */
+@media (max-width:1180px){html[data-theme] .nav-link .rd-ni{display:none}}
+@media (max-width:860px){
+  html[data-theme] main{padding:18px 14px 80px}
+  html[data-theme] .nav-inner{padding:10px 14px}
+  html[data-theme] .nav-link .rd-ni{display:inline}
+  html[data-theme] .nav-menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 2px;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  html[data-theme] .nav-menu::-webkit-scrollbar{display:none}
+  html[data-theme] .nav-link{flex:0 0 auto}
+  html[data-theme] .nav-inner{flex-wrap:wrap;row-gap:8px}
+  html[data-theme] .nav-menu{order:5;flex:0 0 calc(100% + 28px);width:auto;justify-content:flex-start}
+  html[data-theme] .theme-toggle{margin-left:auto}
+  html[data-theme] .nav-clock + .nav-divider{display:none}
+  html[data-theme] body{padding-top:110px}
+  html[data-theme]{scroll-padding-top:124px}
+  html[data-theme] .fullwidth-card,html[data-theme] .nbu-card,html[data-theme] .pb-card,html[data-theme] .apostille-col{padding:20px 18px}
+  html[data-theme] .fullwidth-card .sub,html[data-theme] .pct-pdf-grid .sub,html[data-theme] .section-head p{margin-left:0}
+  html[data-theme] .calc-card,html[data-theme] .pdf-card{padding:20px 18px}
+  html[data-theme] .section-head{margin-top:48px}
+  html[data-theme] .section-head h2{font-size:21px}
+  .rd-ic{width:36px;height:36px;flex-basis:36px}
+  .rd-top{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.rd-reveal{opacity:1;transform:none;transition:none}}
+html[data-theme] .dd-header > span,html[data-theme] .rounding-title{display:inline-flex;align-items:center;gap:8px}
+html[data-theme] .nbu-logo{background:var(--rd-accent-soft);color:var(--rd-accent)}
+.rd-mini{width:16px;height:16px;flex:0 0 16px;color:var(--rd-accent)}
+html[data-theme] .glass > h4{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+html[data-theme] .card-icon{background:var(--rd-accent-soft);color:var(--rd-accent);border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rd-accent) 12%,transparent)}
+/* дрібні елементи, що лишились зі старої палітри */
+html[data-theme] .nbu-rate-mid{background:var(--rd-accent-soft);border:1px solid color-mix(in srgb,var(--rd-accent) 18%,transparent);border-radius:12px}
+html[data-theme] .nbu-rate-mid .val{color:var(--rd-accent)}
+html[data-theme] .today-pill{background:var(--rd-accent-soft)!important;border-color:color-mix(in srgb,var(--rd-accent) 25%,transparent)!important;color:var(--rd-accent)!important}
+html[data-theme] .nbu-conv,html[data-theme] .conv-rate-editor{background:var(--rd-card-2);border:1px solid var(--rd-line)}
+html[data-theme] .pct-val:hover{background:var(--rd-accent-soft)}
+html[data-theme] .os-topic.open{box-shadow:0 0 0 3px var(--rd-ring),var(--rd-sh-md);border-color:color-mix(in srgb,var(--rd-accent) 35%,transparent)}
+html[data-theme] .calc-card h4 .badge,html[data-theme] .pdf-card h4 .badge,html[data-theme] .qrpay-subcard h3 .badge{background:var(--rd-accent-soft);color:var(--rd-accent);border:1px solid color-mix(in srgb,var(--rd-accent) 18%,transparent);padding:4px 10px}
+
+</style>
 </head>
 <body>
 
@@ -620,7 +838,7 @@
         <span class="hide-desktop">Калькулятор</span>
       </a>
       <button class="nav-link" data-target="sec-age" type="button">Вік + РНОКПП</button>
-      <button class="nav-link" data-target="sec-rates" type="button">Курс НБУ</button>
+      <button class="nav-link" data-target="sec-rates" type="button">Курс</button>
       <button class="nav-link" data-target="sec-pct" type="button">Відсотки</button>
       <button class="nav-link" data-target="sec-pdf" type="button">PDF</button>
       <button class="nav-link" data-target="sec-qrpay" type="button">QR-оплата</button>
@@ -957,7 +1175,7 @@
     </div>
   </section>
 
-  <section class="fullwidth-block">
+  <section class="fullwidth-block" id="sec-dates">
     <div class="fullwidth-glass fullwidth-card">
       <h4>ПЕРЕДОРУЧЕННЯ - ДОВІРЕНІСТЬ НА ПЕВНИЙ ТЕРМІН <span class="badge">авто</span></h4>
       <p class="sub">Введіть дату цифрами (напр. 13052026) — крапки поставляться автоматично. ПЕРЕДОРУЧЕННЯ - введіть дату закінчення строку дії основної довіреності - покаже кількість років, місяців, днів дійсності передовіреності. ДОВІРЕНІСТЬ НА ПЕВНИЙ ТЕРМІН - введіть кількість місяців/днів - покаже дату закінчення строку дії довіреності.</p>
@@ -980,7 +1198,7 @@
     </div>
   </section>
 
-  <section class="fullwidth-block" id="sec-dates">
+  <section class="fullwidth-block" id="sec-dates-diff">
     <div class="fullwidth-glass fullwidth-card">
       <h4>Різниця часу між датами <span class="badge">авто · 2-сторонньо</span></h4>
       <p class="sub">Введіть будь-які дві дати — порахуються роки/місяці/дні. Або введіть ліву дату та значення Р/М/Д — обчислиться права дата.</p>
@@ -2267,6 +2485,90 @@ document.getElementById('npaGrid').innerHTML = npaGroups.map(group =>
     });
   });
 })();
+</script>
+<script id="armn-redesign-js">
+/* АРМН · новий дизайн: іконки, активний пункт меню, кнопка «вгору», плавна поява */
+(function(){
+  const P={
+    user:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M5 16.5c.6-1.3 1.7-2 3-2s2.4.7 3 2M14 10h4M14 14h4"/>',
+    bank:'<path d="M3 21h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7"/><path d="m12 3 9 5H3z"/>',
+    wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5z"/>',
+    area:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7.5" y="7.5" width="9" height="9" rx="1.5"/>',
+    pct:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+    qr:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M17.5 21H21v-3.5"/>',
+    calclock:'<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4M8 2v4M3 10h5"/><circle cx="16.5" cy="16.5" r="5.5"/><path d="M16.5 14.5v2.2l1.4 1"/>',
+    cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7.5 14h4M12.5 18h4"/>',
+    filecheck:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>',
+    globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>',
+    grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>',
+    book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/>',
+    down:'<path d="M12 5v14M5 12l7 7 7-7"/>', up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+    home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    lang:'<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
+    arrowup:'<path d="m5 12 7-7 7 7M12 19V5"/>'
+  };
+  const svg=(k,c)=>`<svg class="${c||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+  const EMOJI=/^[\s←-⇿⌀-➿⬀-⯿️‍]*(?:[\u{1F000}-\u{1FAFF}][️‍]*)*\s*/u;
+  const strip=el=>{const n=[...el.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(n)n.textContent=n.textContent.replace(EMOJI,'');};
+  const pick=t=>{t=t.toLowerCase();
+    if(/рнокпп|вік/.test(t))return'user'; if(/нбу/.test(t))return'bank'; if(/приват/.test(t))return'wallet';
+    if(/площ/.test(t))return'area'; if(/відсот/.test(t))return'pct'; if(/pdf|фотк/.test(t))return'file';
+    if(/qr/.test(t))return'qr'; if(/передоруч|довірен/.test(t))return'calclock'; if(/дат|час/.test(t))return'cal';
+    if(/без апостил/.test(t))return'filecheck'; if(/гааз|апостил/.test(t))return'globe';
+    if(/сервіси та реєстри|сервіси/.test(t)&&!/інші/.test(t))return'grid'; if(/нпа/.test(t))return'book';
+    if(/інші|посилан/.test(t))return'link'; if(/калькулятор/.test(t))return'calc'; if(/доплат/.test(t))return'down'; if(/решт/.test(t))return'up';
+    if(/початков/.test(t))return'home'; if(/переклад/.test(t))return'lang'; return null};
+  function decorate(){
+    document.querySelectorAll('.fullwidth-card > h4, .glass > h4, .apostille-col > h3, .section-head h2').forEach(h=>{
+      if(h.querySelector('.rd-ic'))return; strip(h); const k=pick(h.textContent); if(!k)return;
+      h.insertAdjacentHTML('afterbegin',`<span class="rd-ic">${svg(k)}</span>`);
+    });
+    document.querySelectorAll('.dd-header > span, .rounding-title').forEach(s=>{
+      if(s.querySelector('.rd-mini'))return; strip(s); const k=pick(s.textContent)||'cal';
+      s.insertAdjacentHTML('afterbegin',svg(k,'rd-mini'));
+      if(s.classList.contains('rounding-title'))s.style.cssText+='display:flex;align-items:center;gap:8px';
+    });
+    document.querySelectorAll('.pdf-btn').forEach(b=>{if(b.querySelector('.rd-mini'))return;strip(b);b.insertAdjacentHTML('afterbegin',svg(/калькулятор/i.test(b.textContent)?'calc':'file','rd-mini'))});
+    document.querySelectorAll('.g-quick-btn').forEach(b=>{if(b.querySelector('.rd-mini'))return;b.insertAdjacentHTML('afterbegin',svg(pick(b.textContent)||'link','rd-mini'))});
+    const navMap={'sec-age':'user','sec-rates':'bank','sec-pct':'pct','sec-pdf':'file','sec-qrpay':'qr','sec-dates':'cal','sec-apostille':'globe','sec-services':'grid','sec-npa':'book'};
+    document.querySelectorAll('.nav-link[data-target]').forEach(b=>{if(!b.querySelector('.rd-ni'))b.insertAdjacentHTML('afterbegin',svg(navMap[b.dataset.target]||'link','rd-ni'))});
+  }
+  function init(){
+    decorate();
+    // активний пункт меню під час прокрутки
+    const links=[...document.querySelectorAll('.nav-link[data-target]')];
+    const targets=links.map(l=>document.getElementById(l.dataset.target)).filter(Boolean);
+    const nav=document.querySelector('.nav');
+    const top=document.createElement('button');top.className='rd-top';top.type='button';top.title='Вгору';top.setAttribute('aria-label','Вгору');top.innerHTML=svg('arrowup');
+    top.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(top);
+    let ticking=false;
+    const onScroll=()=>{ticking=false;const y=scrollY;nav&&nav.classList.toggle('rd-scrolled',y>8);top.classList.toggle('show',y>700);
+      let cur=null;
+      if(lock){cur=lock}else{
+        const line=innerHeight*.35;let curTop=null;
+        targets.forEach(t=>{const tp=t.getBoundingClientRect().top;if(tp<line&&(curTop===null||Math.abs(tp-curTop)>4)){cur=t.id;curTop=tp}});
+        if(innerHeight+y>=document.documentElement.scrollHeight-4&&targets.length)cur=targets[targets.length-1].id;}
+      links.forEach(l=>l.classList.toggle('rd-active',l.dataset.target===cur));};
+    // після натискання на пункт меню підсвічуємо саме його, доки користувач сам не почне гортати
+    let lock=null,lockT;const unlock=()=>{if(lock){lock=null;onScroll()}};
+    links.forEach(l=>l.addEventListener('click',()=>{lock=l.dataset.target;clearTimeout(lockT);onScroll()}));
+    ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+    // плавна поява карток нижче першого екрана
+    if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rd-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+      document.querySelectorAll('main .glass, main .fullwidth-glass, .npa-group').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rd-reveal');io.observe(el)}});
+    }
+    addEventListener('beforeprint',()=>document.querySelectorAll('.rd-reveal').forEach(e=>e.classList.add('rd-in')));
+    // елементи, які домальовує скрипт сторінки
+    new MutationObserver(()=>decorate()).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
 </script>
 </body>
 </html>
